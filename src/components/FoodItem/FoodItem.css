@@ -9,6 +9,7 @@
 
 .food-item-img{
     width: 100%;
+    aspect-ratio: auto 360 / 280;
     border-radius: 15px 15px 0px 0px;
 }
 
@@ -31,6 +32,7 @@
 
 .food-item-name-rating img{
     width: 70px;
+    aspect-ratio: auto 95 / 19;
 }
 
 .food-item-desc{

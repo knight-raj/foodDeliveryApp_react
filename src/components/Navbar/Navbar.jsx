@@ -1,20 +1,28 @@
 
-import React, { useContext, useState } from 'react'
+import React, { useContext } from 'react'
 import "./Navbar.css"
 import { assets } from '../../assets/assets'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { StoreContext } from '../../context/StoreContext'
+
+const SECTION_MENU = {
+  '#explore-menu': 'menu',
+  '#app-download': 'mobile-app',
+  '#footer': 'contact-us'
+}
 
 const Navbar = ({ setShowLogin }) => {
 
-  const [menu, setMenu] = useState("home");
+  // The active item follows the URL, so it is always Home on first load
+  const { pathname, hash } = useLocation()
+  const menu = pathname === '/' ? (SECTION_MENU[hash] || 'home') : ''
 
   const { getTotalCartAmount } = useContext(StoreContext)
 
   return (
     <div className='navbar'>
 
-      <Link to='/' onClick={() => setMenu("home")}>
+      <Link to='/'>
         <img src={assets.logo} alt='Logo' className='logo' />
       </Link>
 
@@ -22,7 +30,6 @@ const Navbar = ({ setShowLogin }) => {
 
         <Link
           to="/"
-          onClick={() => setMenu("home")}
           className={menu === "home" ? "active" : ""}
         >
           Home
@@ -30,7 +37,6 @@ const Navbar = ({ setShowLogin }) => {
 
         <Link
           to="/#explore-menu"
-          onClick={() => setMenu("menu")}
           className={menu === "menu" ? "active" : ""}
         >
           Menu
@@ -38,7 +44,6 @@ const Navbar = ({ setShowLogin }) => {
 
         <Link
           to="/#app-download"
-          onClick={() => setMenu("mobile-app")}
           className={menu === "mobile-app" ? "active" : ""}
         >
           Mobile-app
@@ -46,7 +51,6 @@ const Navbar = ({ setShowLogin }) => {
 
         <Link
           to="/#footer"
-          onClick={() => setMenu("contact-us")}
           className={menu === "contact-us" ? "active" : ""}
         >
           Contact us
