@@ -19,6 +19,7 @@ a{
 
 .app{
   width: 80%;
+  max-width: 1600px;
   margin: auto ;
 }
 
@@ -31,3 +32,14 @@ a{
   }
 }
 
+@media (max-width:1023px){
+  .app{
+    width: 88%;
+  }
+}
+
+@media (max-width:767px){
+  .app{
+    width: 92%;
+  }
+}

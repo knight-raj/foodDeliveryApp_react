@@ -19,6 +19,7 @@
 
 
 .place-order-left input{
+    min-width: 0;
     margin-bottom: 15px;
     width: 100%;
     padding: 10px;
@@ -39,4 +40,42 @@
 
 .place-order .cart-total button{
     margin-top: 30px;
+}
+
+@media (max-width:1023px){
+    .place-order{
+        gap: 40px;
+        margin-top: 50px;
+    }
+
+    .place-order-left .title{
+        font-size: 26px;
+        margin-bottom: 30px;
+    }
+
+    .place-order-left input{
+        min-height: 44px;
+        font-size: 16px;
+    }
+}
+
+@media (max-width:767px){
+    .place-order{
+        flex-direction: column;
+        gap: 24px;
+        margin-top: 24px;
+    }
+
+    .place-order-left, .place-order-right{
+        max-width: 100%;
+    }
+
+    .place-order-left .title{
+        font-size: 24px;
+        margin-bottom: 20px;
+    }
+
+    .place-order .cart-total button{
+        margin-top: 10px;
+    }
 }

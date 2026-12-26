@@ -83,6 +83,8 @@
 }
 
 .cart-promocode-input input{
+    flex: 1;
+    min-width: 0;
     background: transparent;
     border: none;
     outline: none;
@@ -90,6 +92,7 @@
 }
 
 .cart-promocode-input button{
+    flex-shrink: 0;
     width: max(10vw, 150px);
     padding: 12px 5px;
     background-color: black;
@@ -100,13 +103,104 @@
 
 }
 
+@media (max-width:1023px){
+    .cart{
+        margin-top: 50px;
+    }
 
-@media(max-width:750px){
+    .cart-items-title{
+        font-size: 14px;
+    }
+
+    .cart-items-item .cross{
+        padding: 10px 0;
+        font-size: 18px;
+    }
+
+    .cart-bottom{
+        margin-top: 50px;
+        gap: 40px;
+    }
+
+    .cart-total button, .cart-promocode-input button{
+        min-height: 44px;
+    }
+
+    .cart-promocode-input input{
+        min-height: 44px;
+        font-size: 16px;
+    }
+
+    .cart-promocode-input button{
+        width: 110px;
+    }
+}
+
+@media (max-width:767px){
+    .cart{
+        margin-top: 24px;
+    }
+
+    /* Each item becomes a compact card instead of a six column row */
+    .cart-items > .cart-items-title, .cart-items > br{
+        display: none;
+    }
+
+    .cart-items-item{
+        grid-template-columns: 72px auto 1fr auto;
+        grid-template-areas:
+            "image name name remove"
+            "image price quantity total";
+        column-gap: 12px;
+        margin: 12px 0;
+        font-size: 15px;
+    }
+
+    .cart-items-item img{
+        grid-area: image;
+        width: 72px;
+        border-radius: 6px;
+    }
+
+    .cart-items-item p:nth-child(2){
+        grid-area: name;
+        font-weight: 500;
+    }
+
+    .cart-items-item p:nth-child(3){
+        grid-area: price;
+        color: #676767;
+    }
+
+    .cart-items-item p:nth-child(4){
+        grid-area: quantity;
+        color: #676767;
+    }
+
+    .cart-items-item p:nth-child(4)::before{
+        content: '\00d7 ';
+    }
+
+    .cart-items-item p:nth-child(5){
+        grid-area: total;
+        font-weight: 500;
+        text-align: right;
+    }
+
+    .cart-items-item .cross{
+        grid-area: remove;
+        justify-self: end;
+        width: 40px;
+        text-align: right;
+    }
+
     .cart-bottom{
         flex-direction: column-reverse;
+        margin-top: 32px;
     }
-    .cart-promocode{
-        justify-content: start;
-        
+
+    .cart-total button{
+        width: 100%;
+        font-size: 15px;
     }
 }

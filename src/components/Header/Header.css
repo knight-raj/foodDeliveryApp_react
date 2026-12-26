@@ -1,5 +1,5 @@
 .header{
-    height: 34vw;
+    height: min(34vw, 680px);
     margin: 30px auto;
     background: url('/header_img.png') no-repeat;
     background-size: contain;
@@ -21,12 +21,12 @@
 .header-contents h2{
     font-weight: 500;
     color: white;
-    font-size: max(4.2vw, 22px);
+    font-size: min(4.2vw, 84px);
 }
 
 .header-contents p{
     color: white;
-    font-size: 1vw;
+    font-size: clamp(12px, 1vw, 20px);
 }
 
 .header-contents button{
@@ -41,24 +41,44 @@
 
 }
 
+@media (max-width:1023px){
+    .header{
+        height: 37vw;
+        margin: 20px auto 30px;
+        background-size: cover;
+        background-position: center;
+        border-radius: 12px;
+    }
 
-@media (max-width:1050px){
     .header-contents{
-        max-width: 45%;
+        max-width: 55%;
+    }
+
+    .header-contents button{
+        min-height: 40px;
+        padding: 8px 22px;
+        font-size: 14px;
     }
 }
 
-@media (max-width:750px){
-    
+@media (max-width:767px){
+    .header{
+        height: clamp(190px, 46vw, 300px);
+        margin: 10px auto 24px;
+        background-position: 20% center;
+    }
+
     .header-contents{
-        max-width: 65%;
+        max-width: 75%;
+        gap: 14px;
+    }
+
+    .header-contents h2{
+        font-size: clamp(24px, 6.5vw, 38px);
+        line-height: 1.2;
     }
 
     .header-contents p{
         display: none;
-    }
-
-    .header-contents button{
-        padding: 2vw 4vw;
     }
 }

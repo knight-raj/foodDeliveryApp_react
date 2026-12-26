@@ -1,4 +1,5 @@
 .navbar{
+    position: relative;
     padding: 20px 0px;
     display: flex;
     justify-content: space-between;
@@ -52,6 +53,10 @@
     position: relative;
 }
 
+.navbar-toggle{
+    display: none;
+}
+
 .navbar-search-icon .dot{
     position: absolute;
     min-width: 10px;
@@ -62,20 +67,22 @@
     right: -8px;
 }
 
-
-@media (max-width:1050px){
+@media (max-width:1023px){
     .navbar .logo{
-        width: 140px;
+        width: 130px;
     }
 
     .navbar-menu{
-        gap: 20px;
-        font-size: 17px;
+        gap: 16px;
+        font-size: 16px;
+    }
+
+    .navbar-menu a{
+        padding: 10px 0;
     }
 
     .navbar-right{
-        gap: 30px;
-
+        gap: 22px;
     }
 
     .navbar-right img{
@@ -83,39 +90,110 @@
     }
 
     .navbar-right button{
-        padding: 8px 25px;
+        min-height: 40px;
+        padding: 8px 20px;
+        font-size: 15px;
+        white-space: nowrap;
+    }
+
+    /* Larger tap area around the basket icon */
+    .navbar-search-icon a::after{
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 44px;
+        height: 44px;
+        transform: translate(-50%, -50%);
     }
 }
 
-@media (max-width:900px){
-    .navbar .logo{
-        width: 140px;
+@media (max-width:767px){
+    .navbar{
+        padding: 14px 0;
     }
 
-    .navbar-menu{
-        gap: 15px;
-        font-size: 16px;
+    .navbar .logo{
+        display: block;
+        width: clamp(92px, 29vw, 130px);
     }
 
     .navbar-right{
-        gap: 20px;
-
+        gap: clamp(12px, 4vw, 20px);
     }
 
     .navbar-right img{
+        display: block;
         width: 20px;
     }
 
     .navbar-right button{
-        padding: 7px 20px;
-        font-size: 15px;
+        padding: 8px 14px;
+        font-size: 14px;
     }
-}
 
-@media (max-width:750px){
+    .navbar .navbar-toggle, .navbar .navbar-toggle:hover{
+        display: flex;
+        flex-direction: column;
+        align-items: end;
+        justify-content: center;
+        gap: 5px;
+        width: 40px;
+        height: 40px;
+        margin-left: -14px;
+        padding: 0;
+        border: none;
+        background: transparent;
+    }
+
+    .navbar-toggle span{
+        width: 22px;
+        height: 2px;
+        border-radius: 2px;
+        background-color: #49557e;
+        transition: 0.3s;
+    }
+
+    .navbar-toggle.open span:nth-child(1){
+        transform: translateY(7px) rotate(45deg);
+    }
+
+    .navbar-toggle.open span:nth-child(2){
+        opacity: 0;
+    }
+
+    .navbar-toggle.open span:nth-child(3){
+        transform: translateY(-7px) rotate(-45deg);
+    }
 
     .navbar-menu{
         display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        z-index: 5;
+        flex-direction: column;
+        gap: 0;
+        padding: 8px 0;
+        background-color: white;
+        border-radius: 12px;
+        box-shadow: 0px 8px 24px #00000026;
     }
 
+    .navbar-menu.open{
+        display: flex;
+        animation: fadeIn 0.2s;
+    }
+
+    .navbar-menu a{
+        padding: 12px 20px;
+    }
+
+    .navbar-menu .active{
+        padding-bottom: 12px;
+        border-bottom: none;
+        color: tomato;
+        font-weight: 500;
+    }
 }

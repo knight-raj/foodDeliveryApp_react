@@ -1,15 +1,19 @@
 .login-popup{
-    position: absolute;
-    z-index: 1;
-    width: 100%;
-    height: 100%;
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    padding: 16px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
     background-color: #00000090;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
 }
 
 .login-popup-container{
     place-self: center;
-    width: max(23vw, 330px);
+    width: clamp(330px, 23vw, 480px);
+    max-width: 100%;
     color: #808080;
     background-color: white;
     display: flex;
@@ -65,6 +69,7 @@
 }
 
 .login-popup-condition input{
+    flex-shrink: 0;
     margin-top: 5px;
 }
 
@@ -72,4 +77,33 @@
     color: tomato;
     font-weight: 500;
     cursor: pointer;
+}
+
+@media (max-width:1023px){
+    /* 16px stops iOS zooming in when a field is focused */
+    .login-popup-input input{
+        padding: 11px;
+        font-size: 16px;
+    }
+
+    .login-popup-container button{
+        min-height: 44px;
+    }
+
+    .login-popup-title img{
+        box-sizing: content-box;
+        padding: 12px;
+        margin: -12px;
+    }
+}
+
+@media (max-width:767px){
+    .login-popup-container{
+        gap: 22px;
+        padding: 24px 20px;
+    }
+
+    .login-popup-input{
+        gap: 14px;
+    }
 }

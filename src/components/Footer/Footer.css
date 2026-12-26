@@ -12,6 +12,7 @@
 
 .footer-content{
     width: 100%;
+    max-width: 1680px;
     display: grid;
     grid-template-columns: 2fr 1fr 1fr;
     gap: 80px;
@@ -43,21 +44,50 @@
 
 .footer hr{
     width: 100%;
+    max-width: 1680px;
     height: 2px;
     margin: 20px 0;
     background-color: gray;
     border: none;
 }
 
+@media (max-width:1023px){
+    .footer{
+        padding: 60px 6vw 20px;
+        margin-top: 70px;
+    }
 
-@media (max-width:750px){
+    .footer-content{
+        gap: 40px;
+    }
+}
+
+@media (max-width:767px){
+    .footer{
+        padding: 40px 4vw 20px;
+        margin-top: 50px;
+    }
+
     .footer-content{
         display: flex;
         flex-direction: column;
-        gap: 35px;
+        gap: 30px;
+    }
+
+    .footer-content-left, .footer-content-right, .footer-content-center{
+        gap: 14px;
+    }
+
+    .footer-content h2{
+        font-size: 20px;
+    }
+
+    .footer hr{
+        margin: 5px 0;
     }
 
     .footer-copyright{
         text-align: center;
+        font-size: 14px;
     }
 }

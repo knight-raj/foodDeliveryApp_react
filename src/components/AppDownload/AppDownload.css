@@ -1,7 +1,7 @@
 .app-download{
     margin: auto auto;
     margin-top: 100px;
-    font-size: max(3vw, 20px);
+    font-size: clamp(20px, 3vw, 60px);
     text-align: center;
     font-weight: 500;
 
@@ -10,6 +10,7 @@
 .app-download-platforms{
     display: flex;
     justify-content: center;
+    align-items: center;
     gap: max(2vw, 10px);
     margin-top: 40px;
 }
@@ -24,4 +25,20 @@
 
 .app-download-platforms img:hover{
     transform: scale(1.05);
+}
+
+@media (max-width:1023px){
+    .app-download{
+        margin-top: 70px;
+    }
+}
+
+@media (max-width:767px){
+    .app-download{
+        margin-top: 50px;
+    }
+
+    .app-download-platforms{
+        margin-top: 24px;
+    }
 }

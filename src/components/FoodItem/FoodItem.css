@@ -76,3 +76,65 @@
 .food-item-counter img{
     width: 30px;
 }
+
+@media (max-width:1023px){
+    .food-item{
+        margin: 0;
+    }
+
+    .food-item-info{
+        padding: 14px;
+    }
+
+    .food-item-name-rating{
+        gap: 8px;
+    }
+
+    .food-item-name-rating p{
+        font-size: 17px;
+    }
+
+    /* Transparent padding enlarges the tap area, the icons keep their size */
+    .food-item-img-container .add{
+        width: 45px;
+        padding: 5px;
+        bottom: 10px;
+        right: 10px;
+    }
+
+    .food-item-counter{
+        gap: 0;
+        padding: 0;
+    }
+
+    .food-item-counter img{
+        width: 42px;
+        padding: 6px;
+    }
+
+    .food-item-counter p{
+        min-width: 14px;
+        text-align: center;
+    }
+}
+
+@media (max-width:767px){
+    .food-item-info{
+        padding: 12px;
+    }
+
+    .food-item-name-rating{
+        flex-direction: column;
+        align-items: start;
+        gap: 6px;
+    }
+
+    .food-item-name-rating p{
+        font-size: 16px;
+    }
+
+    .food-item-price{
+        margin: 8px 0 0;
+        font-size: 18px;
+    }
+}

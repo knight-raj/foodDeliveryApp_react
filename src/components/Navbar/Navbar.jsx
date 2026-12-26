@@ -1,5 +1,5 @@
 
-import React, { useContext } from 'react'
+import React, { useContext, useEffect, useState } from 'react'
 import "./Navbar.css"
 import { assets } from '../../assets/assets'
 import { Link, useLocation } from 'react-router-dom'
@@ -14,8 +14,13 @@ const SECTION_MENU = {
 const Navbar = ({ setShowLogin }) => {
 
   // The active item follows the URL, so it is always Home on first load
-  const { pathname, hash } = useLocation()
+  const location = useLocation()
+  const { pathname, hash } = location
   const menu = pathname === '/' ? (SECTION_MENU[hash] || 'home') : ''
+
+  // Mobile menu: closes whenever a link is followed
+  const [menuOpen, setMenuOpen] = useState(false)
+  useEffect(() => setMenuOpen(false), [location])
 
   const { getTotalCartAmount } = useContext(StoreContext)
 
@@ -26,7 +31,7 @@ const Navbar = ({ setShowLogin }) => {
         <img src={assets.logo} alt='Logo' className='logo' />
       </Link>
 
-      <ul className='navbar-menu'>
+      <ul id='navbar-menu' className={`navbar-menu ${menuOpen ? 'open' : ''}`}>
 
         <Link
           to="/"
@@ -72,6 +77,19 @@ const Navbar = ({ setShowLogin }) => {
 
         <button onClick={() => setShowLogin(true)}>
           Sign In
+        </button>
+
+        <button
+          type='button'
+          className={`navbar-toggle ${menuOpen ? 'open' : ''}`}
+          onClick={() => setMenuOpen(prev => !prev)}
+          aria-label='Menu'
+          aria-expanded={menuOpen}
+          aria-controls='navbar-menu'
+        >
+          <span></span>
+          <span></span>
+          <span></span>
         </button>
 
       </div>
