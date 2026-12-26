@@ -25,7 +25,7 @@ const App = () => {
           block: 'start'
         })
       })
-    } else if (location.pathname === '/') {
+    } else {
       window.scrollTo({
         top: 0,
         behavior: 'smooth'

@@ -7,7 +7,7 @@ import StoreContextProvider from './context/StoreContext.jsx'
  
 ReactDOM.createRoot(document.getElementById('root')).render(
   
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <StoreContextProvider>
         <App />
 
